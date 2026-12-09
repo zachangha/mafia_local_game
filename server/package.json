@@ -1,0 +1,30 @@
+{
+  "name": "@mafia/server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts --dev",
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "check:narrator": "tsx src/narrator/check.ts",
+    "smoke": "tsx src/devtools/smoke.ts",
+    "check:tts": "tsx src/tts/check.ts"
+  },
+  "dependencies": {
+    "@mafia/shared": "*",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "*",
+    "socket.io": "^4.8.1",
+    "tsx": "^4.19.2",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.2",
+    "@types/ws": "^8.18.2",
+    "socket.io-client": "^4.8.1",
+    "vitest": "^2.1.8"
+  }
+}

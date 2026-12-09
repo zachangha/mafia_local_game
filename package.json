@@ -1,0 +1,20 @@
+{
+  "name": "mafia",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI-narrated Mafia party game: one host screen, phones join over local Wi-Fi.",
+  "type": "module",
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c red,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w client",
+    "start": "npm run build && npm run start -w server",
+    "test": "npm test -w server",
+    "typecheck": "tsc -p shared && tsc -p server && tsc -p client",
+    "check:narrator": "npm run check:narrator -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}
